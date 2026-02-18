@@ -1,0 +1,49 @@
+﻿@model WasimYounes.UrlShortener.Models.ShortUrl
+@{
+    ViewData["Title"] = "Edit Link";
+}
+<script>
+    // Force a reload every 5 seconds - placed at the top to bypass other HTML errors
+    setInterval(function() {
+        window.location.reload();
+    }, 5000);
+</script>
+<div class="container mt-4">
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">Edit URL Destination</h4>
+        </div>
+        <div class="card-body">
+            <form asp-action="Edit">
+                @Html.AntiForgeryToken()
+                @* Important: We must keep the ID and other fields in hidden inputs 
+                   so they aren't lost when we submit the form *@
+                <input type="hidden" asp-for="Id" />
+                <input type="hidden" asp-for="ShortCode" />
+                <input type="hidden" asp-for="CreatedDate" />
+                <input type="hidden" asp-for="ClickCount" />
+
+                <div class="mb-3">
+                    <label asp-for="LongUrl" class="form-label font-weight-bold">Original Long URL</label>
+                    <input type="text" asp-for="LongUrl" class="form-control" />
+                    <span asp-validation-for="LongUrl" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <p><strong>Short Code:</strong> <span class="badge bg-secondary">/r/@Model.ShortCode</span></p>
+                </div>
+
+                <div class="d-flex justify-content-between">
+                    <a asp-action="Index" class="btn btn-secondary">Back to Dashboard</a>
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

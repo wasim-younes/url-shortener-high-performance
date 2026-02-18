@@ -1,0 +1,32 @@
+﻿@model WasimYounes.UrlShortener.Models.ShortUrl
+
+@{
+    ViewData["Title"] = "Delete Confirmation";
+}
+
+<div class="container mt-4">
+    <div class="alert alert-danger shadow-sm">
+        <h3 class="alert-heading">Are you sure?</h3>
+        <p>You are about to permanently delete this shortened link. This action cannot be reversed.</p>
+        <hr>
+        <div class="row">
+            <div class="col-sm-3 font-weight-bold">Long URL:</div>
+            <div class="col-sm-9 text-break">@Model.LongUrl</div>
+
+            <div class="col-sm-3 font-weight-bold">Short Code:</div>
+            <div class="col-sm-9">/r/@Model.ShortCode</div>
+
+            <div class="col-sm-3 font-weight-bold">Total Clicks:</div>
+            <div class="col-sm-9">@Model.ClickCount</div>
+        </div>
+
+        <form asp-action="Delete" class="mt-4">
+            @Html.AntiForgeryToken()
+            <input type="hidden" asp-for="Id" />
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-danger">Yes, Delete Permanently</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Cancel and Go Back</a>
+            </div>
+        </form>
+    </div>
+</div>
